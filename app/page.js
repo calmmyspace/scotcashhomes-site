@@ -1,3 +1,4 @@
+'use client'
 import LeadForm from './components/LeadForm'
 import Link from 'next/link'
 
