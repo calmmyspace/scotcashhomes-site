@@ -3,33 +3,35 @@ import LeadForm from './components/LeadForm'
 import Link from 'next/link'
 
 const stats = [
-  { num: '500+', label: 'Properties Bought' },
-  { num: '7 Days', label: 'Average Completion' },
-  { num: '£0', label: 'Fees Charged' },
-  { num: '100%', label: 'Completion Rate' },
+  { num: '500+', label: 'Properties Bought', color: 'from-indigo-400 to-cyan-400' },
+  { num: '7 Days', label: 'Average Completion', color: 'from-cyan-400 to-emerald-400' },
+  { num: '£0', label: 'Fees Charged', color: 'from-emerald-400 to-indigo-400' },
+  { num: '100%', label: 'Completion Rate', color: 'from-indigo-400 to-emerald-400' },
 ]
 
 const steps = [
-  { num: '01', title: 'Tell Us About Your Property', desc: 'Fill in our quick form or call us. Takes 2 minutes. We just need your postcode and a few details.' },
-  { num: '02', title: 'Get Your Cash Offer', desc: 'We assess your property and present a fair, no-obligation cash offer within 24 hours. No pressure.' },
-  { num: '03', title: 'Get Paid — You Choose When', desc: 'Accept the offer and we handle everything. Solicitors, paperwork, costs. Cash in your bank in 7 days or on your timeline.' },
+  { num: '01', title: 'Tell Us About Your Property', desc: 'Fill in our quick form or call us. Takes 2 minutes. We just need your postcode and a few details.', gradient: 'from-indigo-500 to-indigo-600' },
+  { num: '02', title: 'Get Your Cash Offer', desc: 'We assess your property and present a fair, no-obligation cash offer within 24 hours. No pressure.', gradient: 'from-cyan-500 to-cyan-600' },
+  { num: '03', title: 'Get Paid — You Choose When', desc: 'Accept the offer and we handle everything. Solicitors, paperwork, costs. Cash in your bank in 7 days or on your timeline.', gradient: 'from-emerald-500 to-emerald-600' },
 ]
 
 const benefits = [
-  { icon: '⚡', title: 'Cash in 7 Days', desc: 'We use our own funds. No mortgage approvals, no waiting, no uncertainty.' },
-  { icon: '💷', title: 'Zero Fees', desc: 'No estate agent commission, no solicitor fees, no hidden costs. The price we offer is the price you get.' },
-  { icon: '🏠', title: 'Any Condition', desc: 'Damp, structural issues, fire damage, outdated — we buy it as-is. No repairs needed.' },
-  { icon: '🔒', title: 'Guaranteed Sale', desc: 'No chains, no fall-throughs, no last-minute price drops. Once we agree, it happens.' },
-  { icon: '👁️', title: 'No Viewings', desc: 'No strangers in your home. No for-sale sign on your street. Completely private.' },
-  { icon: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', title: 'Scottish & Local', desc: 'We\'re based in Scotland. We know Scottish law, Scottish property, and Scottish people.' },
+  { icon: '⚡', title: 'Cash in 7 Days', desc: 'We use our own funds. No mortgage approvals, no waiting, no uncertainty.', glow: 'hover:shadow-[0_0_40px_rgba(99,102,241,0.15)]' },
+  { icon: '💷', title: 'Zero Fees', desc: 'No estate agent commission, no solicitor fees, no hidden costs. The price we offer is the price you get.', glow: 'hover:shadow-[0_0_40px_rgba(34,211,238,0.15)]' },
+  { icon: '🏠', title: 'Any Condition', desc: 'Damp, structural issues, fire damage, outdated — we buy it as-is. No repairs needed.', glow: 'hover:shadow-[0_0_40px_rgba(16,185,129,0.15)]' },
+  { icon: '🔒', title: 'Guaranteed Sale', desc: 'No chains, no fall-throughs, no last-minute price drops. Once we agree, it happens.', glow: 'hover:shadow-[0_0_40px_rgba(99,102,241,0.15)]' },
+  { icon: '👁️', title: 'No Viewings', desc: 'No strangers in your home. No for-sale sign on your street. Completely private.', glow: 'hover:shadow-[0_0_40px_rgba(34,211,238,0.15)]' },
+  { icon: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', title: 'Scottish & Local', desc: 'We\'re based in Scotland. We know Scottish law, Scottish property, and Scottish people.', glow: 'hover:shadow-[0_0_40px_rgba(16,185,129,0.15)]' },
 ]
 
 const situations = [
   { title: 'Inherited Property', desc: 'Don\'t want or can\'t maintain an inherited home? We buy probate properties in any condition.', href: '/sell-inherited-house-scotland' },
   { title: 'Divorce & Separation', desc: 'A fast, clean sale lets both parties move on. Confidential and sensitive.', href: '/sell-house-divorce-scotland' },
   { title: 'Facing Repossession', desc: 'Stop repossession, clear your mortgage, protect your credit. We can complete before the court date.', href: '/sell-house-repossession-scotland' },
-  { title: 'Problem Property', desc: 'Subsidence, damp, Japanese knotweed, non-standard construction — we still buy it.', href: '#' },
-  { title: 'Tenanted Property', desc: 'Sell with tenants in situ. No need for eviction or vacant possession.', href: '#' },
+  { title: 'Any Condition', desc: 'Subsidence, damp, Japanese knotweed, non-standard construction — we still buy it.', href: '/sell-house-any-condition-scotland' },
+  { title: 'Tenanted Property', desc: 'Sell with tenants in situ. No need for eviction or vacant possession.', href: '/sell-tenanted-property-scotland' },
+  { title: 'Council House', desc: 'Bought via Right to Buy? Ex-council, non-standard construction — we buy them all.', href: '/sell-council-house-scotland' },
+  { title: 'Negative Equity', desc: 'Owe more than it\'s worth? We can help negotiate with your lender for a managed sale.', href: '/sell-house-negative-equity-scotland' },
   { title: 'Relocating', desc: 'New job, new city, no time to wait 6 months. We complete on your schedule.', href: '#' },
 ]
 
@@ -41,6 +43,14 @@ const cities = [
   { name: 'Inverness', href: '/sell-house-fast-inverness' },
   { name: 'Stirling', href: '/sell-house-fast-stirling' },
   { name: 'Perth', href: '/sell-house-fast-perth' },
+  { name: 'Falkirk', href: '/sell-house-fast-falkirk' },
+  { name: 'Kilmarnock', href: '/sell-house-fast-kilmarnock' },
+  { name: 'East Kilbride', href: '/sell-house-fast-east-kilbride' },
+  { name: 'Hamilton', href: '/sell-house-fast-hamilton' },
+  { name: 'Livingston', href: '/sell-house-fast-livingston' },
+  { name: 'Ayr', href: '/sell-house-fast-ayr' },
+  { name: 'Kirkcaldy', href: '/sell-house-fast-kirkcaldy' },
+  { name: 'Motherwell', href: '/sell-house-fast-motherwell' },
 ]
 
 const testimonials = [
@@ -63,65 +73,67 @@ export default function Home() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="relative min-h-screen flex items-center bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://picsum.photos/seed/scothouse1/1920/1080')] bg-cover bg-center opacity-10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-950/95 to-brand-900/70" />
+      <section className="relative min-h-screen flex items-center overflow-hidden mesh-bg">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="absolute inset-0 grid-pattern" />
         <div className="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-16 grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white text-xs font-semibold px-4 py-1.5 rounded-full mb-6">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-              Buying Properties Across Scotland
+            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-6">
+              <span className="w-2 h-2 bg-emerald-400 rounded-full pulse-glow" />
+              <span className="text-xs font-semibold text-white/80">Buying Properties Across Scotland</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white leading-[1.1] mb-6">
-              Sell Your House<br /><span className="text-brand-300">Fast for Cash.</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white leading-[1.08] mb-6">
+              Sell Your House<br /><span className="text-gradient-bright">Fast for Cash.</span>
             </h1>
-            <p className="text-lg text-white/70 mb-6 max-w-md leading-relaxed">
+            <p className="text-lg text-white/50 mb-6 max-w-md leading-relaxed">
               Get a fair cash offer in 24 hours. No fees, no chains, no estate agents. We buy any house in Scotland in as little as 7 days.
             </p>
-            <div className="flex flex-wrap gap-4 mb-8 text-sm text-white/60">
-              <span className="flex items-center gap-1.5">✓ No fees</span>
-              <span className="flex items-center gap-1.5">✓ Any condition</span>
-              <span className="flex items-center gap-1.5">✓ Cash in 7 days</span>
-              <span className="flex items-center gap-1.5">✓ Guaranteed sale</span>
+            <div className="flex flex-wrap gap-4 mb-8 text-sm text-white/40">
+              <span className="flex items-center gap-1.5"><span className="text-emerald-400">✓</span> No fees</span>
+              <span className="flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Any condition</span>
+              <span className="flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Cash in 7 days</span>
+              <span className="flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Guaranteed sale</span>
             </div>
-            <a href="tel:01414590103" className="inline-flex items-center gap-2 bg-white text-brand-700 px-6 py-3.5 rounded-lg font-bold text-base hover:bg-gray-100 transition md:hidden">
-              📞 Call Free: 0141 459 0103
+            <a href="tel:01414590103" className="inline-flex items-center gap-2 bg-white text-indigo-700 px-6 py-3.5 rounded-xl font-bold text-base hover:bg-indigo-50 transition md:hidden glow-sm">
+              Call Free: 0141 459 0103
             </a>
           </div>
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-8">
+          <div className="glass-strong rounded-3xl p-8 gradient-border">
             <h2 className="text-xl font-bold text-white mb-1">Get Your Free Cash Offer</h2>
-            <p className="text-white/50 text-sm mb-5">No obligation. Takes 60 seconds.</p>
+            <p className="text-white/40 text-sm mb-5">No obligation. Takes 60 seconds.</p>
             <LeadForm source="homepage-hero" dark={true} />
           </div>
         </div>
       </section>
 
       {/* ─── Stats ─── */}
-      <section className="bg-white border-b py-8">
+      <section className="relative py-10 border-y border-white/5" style={{background:'rgba(255,255,255,0.02)'}}>
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {stats.map(s => (
-            <div key={s.label}>
-              <div className="text-2xl md:text-3xl font-bold text-brand-600">{s.num}</div>
-              <div className="text-sm text-gray-500">{s.label}</div>
+            <div key={s.label} className="py-2">
+              <div className={`text-2xl md:text-3xl font-bold bg-gradient-to-r ${s.color} bg-clip-text text-transparent`}>{s.num}</div>
+              <div className="text-sm text-white/30 mt-1">{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* ─── How It Works ─── */}
-      <section id="how" className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
+      <section id="how" className="relative py-24 mesh-bg overflow-hidden">
+        <div className="orb orb-3" style={{opacity:0.2}} />
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-2">Simple Process</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Sell in 3 easy steps</h2>
-            <p className="text-gray-500 max-w-md mx-auto">No paperwork, no stress, no surprises. We handle everything.</p>
+            <p className="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-2">Simple Process</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Sell in <span className="text-gradient">3 easy steps</span></h2>
+            <p className="text-white/30 max-w-md mx-auto">No paperwork, no stress, no surprises. We handle everything.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {steps.map(s => (
-              <div key={s.num} className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm text-center">
-                <div className="w-14 h-14 bg-brand-600 text-white rounded-xl flex items-center justify-center text-xl font-bold mx-auto mb-5">{s.num}</div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{s.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
+              <div key={s.num} className="card-3d rounded-3xl p-8 text-center">
+                <div className={`w-16 h-16 bg-gradient-to-br ${s.gradient} rounded-2xl flex items-center justify-center text-xl font-bold text-white mx-auto mb-6 shadow-lg`}>{s.num}</div>
+                <h3 className="text-lg font-bold text-white mb-3">{s.title}</h3>
+                <p className="text-white/40 text-sm leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -129,18 +141,19 @@ export default function Home() {
       </section>
 
       {/* ─── Why Us ─── */}
-      <section id="why" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
+      <section id="why" className="relative py-24 overflow-hidden" style={{background:'#080818'}}>
+        <div className="absolute inset-0 grid-pattern" />
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-2">Why Scot Cash Homes</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">The fastest, fairest way to sell</h2>
+            <p className="text-cyan-400 font-semibold text-sm uppercase tracking-wider mb-2">Why Scot Cash Homes</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">The fastest, fairest way to sell</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {benefits.map(b => (
-              <div key={b.title} className="bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:border-brand-200 hover:shadow-lg transition">
+              <div key={b.title} className={`card-3d rounded-3xl p-7 ${b.glow}`}>
                 <div className="text-3xl mb-4">{b.icon}</div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">{b.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{b.desc}</p>
+                <h3 className="text-base font-bold text-white mb-2">{b.title}</h3>
+                <p className="text-white/35 text-sm leading-relaxed">{b.desc}</p>
               </div>
             ))}
           </div>
@@ -148,23 +161,23 @@ export default function Home() {
       </section>
 
       {/* ─── Comparison Table ─── */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-3xl mx-auto px-6">
+      <section className="relative py-24 mesh-bg overflow-hidden">
+        <div className="relative z-10 max-w-3xl mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Us vs Estate Agents</h2>
-            <p className="text-gray-500">See why thousands choose a cash sale.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Us vs <span className="text-white/40">Estate Agents</span></h2>
+            <p className="text-white/30">See why thousands choose a cash sale.</p>
           </div>
-          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-            <div className="grid grid-cols-3 bg-gray-900 text-white text-sm font-semibold">
-              <div className="p-4"></div>
-              <div className="p-4 text-center bg-brand-600">Scot Cash Homes</div>
-              <div className="p-4 text-center">Estate Agent</div>
+          <div className="glass-strong rounded-3xl overflow-hidden gradient-border">
+            <div className="grid grid-cols-3 text-sm font-semibold">
+              <div className="p-4 bg-white/5"></div>
+              <div className="p-4 text-center bg-gradient-to-r from-indigo-600 to-indigo-500 text-white">Scot Cash Homes</div>
+              <div className="p-4 text-center text-white/40 bg-white/5">Estate Agent</div>
             </div>
             {comparison.map((c, i) => (
-              <div key={c.feature} className={`grid grid-cols-3 text-sm ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
-                <div className="p-4 font-medium text-gray-700">{c.feature}</div>
-                <div className="p-4 text-center text-brand-600 font-semibold">{c.us}</div>
-                <div className="p-4 text-center text-gray-400">{c.them}</div>
+              <div key={c.feature} className={`grid grid-cols-3 text-sm ${i % 2 === 0 ? 'bg-white/[0.02]' : 'bg-transparent'}`}>
+                <div className="p-4 font-medium text-white/60">{c.feature}</div>
+                <div className="p-4 text-center text-emerald-400 font-semibold">{c.us}</div>
+                <div className="p-4 text-center text-white/20">{c.them}</div>
               </div>
             ))}
           </div>
@@ -172,18 +185,22 @@ export default function Home() {
       </section>
 
       {/* ─── Situations ─── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="relative py-24 overflow-hidden" style={{background:'#080818'}}>
+        <div className="absolute inset-0 grid-pattern" />
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-2">Whatever Your Situation</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">We can help</h2>
-            <p className="text-gray-500 max-w-md mx-auto">No judgement. Just solutions.</p>
+            <p className="text-emerald-400 font-semibold text-sm uppercase tracking-wider mb-2">Whatever Your Situation</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">We can help</h2>
+            <p className="text-white/30 max-w-md mx-auto">No judgement. Just solutions.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {situations.map(s => (
-              <Link key={s.title} href={s.href} className="bg-gray-50 rounded-2xl p-6 border border-gray-100 hover:border-brand-200 hover:shadow-lg transition group">
-                <h3 className="text-base font-bold text-gray-900 mb-2 group-hover:text-brand-600 transition">{s.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
+            {situations.map((s, i) => (
+              <Link key={s.title} href={s.href} className="card-3d rounded-2xl p-6 group">
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${i % 3 === 0 ? 'from-indigo-500/20 to-indigo-600/20' : i % 3 === 1 ? 'from-cyan-500/20 to-cyan-600/20' : 'from-emerald-500/20 to-emerald-600/20'} flex items-center justify-center mb-4`}>
+                  <span className={`text-sm font-bold ${i % 3 === 0 ? 'text-indigo-400' : i % 3 === 1 ? 'text-cyan-400' : 'text-emerald-400'}`}>{String(i+1).padStart(2,'0')}</span>
+                </div>
+                <h3 className="text-base font-bold text-white mb-2 group-hover:text-indigo-300 transition">{s.title}</h3>
+                <p className="text-white/30 text-sm leading-relaxed">{s.desc}</p>
               </Link>
             ))}
           </div>
@@ -191,18 +208,18 @@ export default function Home() {
       </section>
 
       {/* ─── Testimonials ─── */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="relative py-24 mesh-bg overflow-hidden">
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Trusted by Scottish homeowners</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Trusted by <span className="text-gradient">Scottish homeowners</span></h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {testimonials.map(t => (
-              <div key={t.name} className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
-                <div className="flex gap-0.5 mb-4">{[...Array(t.stars)].map((_, i) => <span key={i} className="text-yellow-400">★</span>)}</div>
-                <p className="text-gray-700 text-sm leading-relaxed mb-4 italic">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-sm font-semibold text-gray-900">{t.name}</p>
-                <p className="text-xs text-gray-400">{t.location}</p>
+              <div key={t.name} className="glass-strong rounded-3xl p-8 gradient-border">
+                <div className="flex gap-1 mb-4">{[...Array(t.stars)].map((_, i) => <span key={i} className="text-yellow-400 text-lg">★</span>)}</div>
+                <p className="text-white/60 text-sm leading-relaxed mb-5 italic">&ldquo;{t.text}&rdquo;</p>
+                <p className="text-sm font-semibold text-white">{t.name}</p>
+                <p className="text-xs text-white/30">{t.location}</p>
               </div>
             ))}
           </div>
@@ -210,38 +227,42 @@ export default function Home() {
       </section>
 
       {/* ─── Areas ─── */}
-      <section id="areas" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
+      <section id="areas" className="relative py-24 overflow-hidden" style={{background:'#080818'}}>
+        <div className="absolute inset-0 grid-pattern" />
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
-            <p className="text-brand-600 font-semibold text-sm uppercase tracking-wider mb-2">Scotland-Wide</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">We buy houses across Scotland</h2>
-            <p className="text-gray-500">Click your city for local information and a free offer.</p>
+            <p className="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-2">Scotland-Wide</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">We buy houses across Scotland</h2>
+            <p className="text-white/30">Click your city for local information and a free offer.</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {cities.map(c => (
-              <Link key={c.href} href={c.href} className="bg-brand-50 border border-brand-100 rounded-xl p-5 text-center hover:bg-brand-100 hover:border-brand-300 transition group">
-                <div className="text-lg font-bold text-brand-700 group-hover:text-brand-800">{c.name}</div>
-                <div className="text-xs text-brand-500">Sell house fast →</div>
+              <Link key={c.href} href={c.href} className="card-3d rounded-2xl p-4 text-center group">
+                <div className="text-base font-bold text-white group-hover:text-indigo-300 transition">{c.name}</div>
+                <div className="text-xs text-white/25 mt-1 group-hover:text-indigo-400/60 transition">Sell house fast →</div>
               </Link>
             ))}
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 text-center">
-              <div className="text-lg font-bold text-gray-400">+ All Scotland</div>
-              <div className="text-xs text-gray-400">Every city & town</div>
+            <div className="rounded-2xl p-4 text-center border border-dashed border-white/10">
+              <div className="text-base font-bold text-white/20">+ All Scotland</div>
+              <div className="text-xs text-white/15 mt-1">Every city & town</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── Bottom CTA ─── */}
-      <section className="py-20 bg-brand-600">
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to sell?</h2>
-          <p className="text-white/70 text-lg mb-8">Free cash offer in 24 hours. No fees. No obligation. Any condition.</p>
+      <section className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-900 gradient-animate" />
+        <div className="orb" style={{width:'300px',height:'300px',background:'rgba(34,211,238,0.3)',top:'-50px',right:'-50px',filter:'blur(100px)',position:'absolute'}} />
+        <div className="orb" style={{width:'250px',height:'250px',background:'rgba(16,185,129,0.2)',bottom:'-50px',left:'-50px',filter:'blur(100px)',position:'absolute'}} />
+        <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">Ready to sell?</h2>
+          <p className="text-white/60 text-lg mb-8">Free cash offer in 24 hours. No fees. No obligation. Any condition.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:01414590103" className="bg-white text-brand-700 px-8 py-4 rounded-lg font-bold text-base hover:bg-gray-100 transition">
-              📞 Call Free: 0141 459 0103
+            <a href="tel:01414590103" className="bg-white text-indigo-700 px-8 py-4 rounded-xl font-bold text-base hover:bg-indigo-50 transition glow-sm">
+              Call Free: 0141 459 0103
             </a>
-            <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="border-2 border-white/30 text-white px-8 py-4 rounded-lg font-bold text-base hover:bg-white/10 transition">
+            <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="border-2 border-white/20 text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-white/10 hover:border-white/30 transition backdrop-blur-sm">
               Get Online Offer
             </a>
           </div>

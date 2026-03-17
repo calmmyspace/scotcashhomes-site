@@ -19,17 +19,19 @@ export default function LeadForm({ source = 'homepage', dark = false }) {
 
   if (submitted) {
     return (
-      <div className={`p-8 rounded-2xl text-center ${dark ? 'bg-brand-900/50 border border-brand-700' : 'bg-brand-50 border border-brand-200'}`}>
-        <div className="text-4xl mb-3">✅</div>
+      <div className={`p-8 rounded-2xl text-center ${dark ? 'glass-strong' : 'bg-indigo-50 border border-indigo-200'}`}>
+        <div className="w-16 h-16 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/25">
+          <span className="text-2xl text-white">✓</span>
+        </div>
         <h3 className={`text-xl font-bold mb-2 ${dark ? 'text-white' : 'text-gray-900'}`}>Offer Request Received!</h3>
-        <p className={dark ? 'text-gray-300' : 'text-gray-600'}>We&apos;ll call you within 24 hours with your free cash offer. No obligation.</p>
+        <p className={dark ? 'text-white/40' : 'text-gray-600'}>We&apos;ll call you within 24 hours with your free cash offer. No obligation.</p>
       </div>
     )
   }
 
   const inputClass = dark
-    ? 'w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:border-brand-400 outline-none transition'
-    : 'w-full px-4 py-3 rounded-lg bg-white border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition'
+    ? 'w-full px-4 py-3.5 rounded-xl bg-white/[0.06] border border-white/10 text-white placeholder:text-white/25 focus:border-indigo-400/50 focus:bg-white/[0.08] outline-none transition duration-300'
+    : 'w-full px-4 py-3.5 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition duration-300'
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
@@ -40,11 +42,11 @@ export default function LeadForm({ source = 'homepage', dark = false }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-brand-600 text-white py-4 rounded-lg font-bold text-base hover:bg-brand-700 transition disabled:opacity-50"
+        className="w-full bg-gradient-to-r from-indigo-500 to-indigo-600 text-white py-4 rounded-xl font-bold text-base hover:from-indigo-400 hover:to-indigo-500 transition disabled:opacity-50 shadow-lg shadow-indigo-500/25"
       >
         {loading ? 'Submitting...' : 'Get My Free Cash Offer →'}
       </button>
-      <p className={`text-xs text-center ${dark ? 'text-white/40' : 'text-gray-400'}`}>Free, no-obligation offer. We&apos;ll never share your details.</p>
+      <p className={`text-xs text-center ${dark ? 'text-white/20' : 'text-gray-400'}`}>Free, no-obligation offer. We&apos;ll never share your details.</p>
     </form>
   )
 }
